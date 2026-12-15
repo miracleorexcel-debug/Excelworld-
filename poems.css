@@ -578,5 +578,12 @@ body {
     body::after {
         animation: none;
     }
+}
+
+/* Current page button */
+.page-nav a.current {
+    color: #fff;
+    background: var(--accent-color);
+    border-color: var(--accent-color);
     }
     
