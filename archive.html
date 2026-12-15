@@ -20,9 +20,10 @@
 
     <main>
         <nav class="page-nav">
-            <a href="index.html">Home</a>
             <a href="best.html">Best Poems</a>
             <a href="more.html">More Poems</a>
+            <a href="new.html">New Poems</a>
+            <a class="current" aria-current="page" href="archive.html">Archive</a>
         </nav>
 
         <section class="intro">
@@ -318,9 +319,10 @@
         </article>
 
         <nav class="page-nav">
-            <a href="index.html">Home</a>
             <a href="best.html">Best Poems</a>
             <a href="more.html">More Poems</a>
+            <a href="new.html">New Poems</a>
+            <a class="current" aria-current="page" href="archive.html">Archive</a>
         </nav>
     </main>
 
@@ -334,5 +336,4 @@
     <script>
         import("./comments.js").catch(function (e) {
             var d = document.createElement("div");
-            d.style.cssText = "position:fixed;left:0;right:0;bottom:0;padding:12px;background:#b00020;color:#fff;font:14px sans-serif;z-index:2000";
-            d.textContent = "Comments failed to load: " + (
+            d.style.cssText = "posit
