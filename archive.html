@@ -318,12 +318,6 @@
             <p class="poem-stanza">Lost in my little habits,<br>habits that drove me down the hill<br>and down before the dawn.<br>Yet I am drawing my little choices<br>that I never make.<br>Making them might have changed everything.<br>Now everything is crumbling upon me,<br>and my little habits still stay while everything else crumbles.</p>
         </article>
 
-        <nav class="page-nav">
-            <a href="best.html">Best Poems</a>
-            <a href="more.html">More Poems</a>
-            <a href="new.html">New Poems</a>
-            <a class="current" aria-current="page" href="archive.html">Archive</a>
-        </nav>
     </main>
 
     <footer>
@@ -336,4 +330,8 @@
     <script>
         import("./comments.js").catch(function (e) {
             var d = document.createElement("div");
-            d.style.cssText = "posit
+            d.style.cssText = "position:fixed;left:0;right:0;bottom:0;padding:12px;background:#b00020;color:#fff;font:14px sans-serif;z-index:2000";
+            d.textContent = "Comments failed to load: " + (e && e.message ? e.message : e);
+            document.body.appendChild(d);
+        });
+    </scr
