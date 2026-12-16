@@ -37,11 +37,17 @@ function setup(article, db) {
     const box = document.createElement("div");
     box.className = "engage";
     box.innerHTML = `
-        <button class="like-btn" type="button" aria-pressed="false">
-            <span class="heart" aria-hidden="true">♡</span>
-            <span class="like-count">0</span>
-            <span class="sr-only">likes</span>
-        </button>
+        <div class="engage-row">
+            <button class="like-btn" type="button" aria-pressed="false">
+                <span class="heart" aria-hidden="true">♡</span>
+                <span class="like-count">0</span>
+                <span class="sr-only">likes</span>
+            </button>
+            <button class="share-btn" type="button" aria-label="Share this poem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9c-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.5-.3 2-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.8-2.9z"/></svg>
+                <span>Share</span>
+            </button>
+        </div>
         <details class="comments">
             <summary>Comments (<span class="comment-count">0</span>)</summary>
             <form class="comment-form">
@@ -53,6 +59,7 @@ function setup(article, db) {
             <ul class="comment-list"></ul>
         </details>`;
     article.append(box);
+    box.querySelector(".share-btn").addEventListener("click", () => window.exwShare && window.exwShare(article));
 
     const likeBtn = box.querySelector(".like-btn");
     const heart = box.querySelector(".heart");
@@ -156,5 +163,5 @@ if (!firebaseConfig.apiKey.startsWith("PASTE")) {
     }
 } else {
     console.warn("comments.js: add your Firebase config to turn on likes and comments.");
-}
-    
+                                       }
+            
