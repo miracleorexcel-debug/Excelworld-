@@ -1,23 +1,19 @@
-# ExcelWorld
+ExcelWorld
 
-A personal poetry website.
+Poetic Diary — a personal poetry website by Excel, built for everyday readers who want poems that feel honest.
 
-## About
+Live site: https://miracleorexcel-debug.github.io/Excelworld-/
 
-ExcelWorld is where I put my poems online.
+About
 
-## Pages
-**best** and **more**
- — poems on love and longing
-  — poems on being let down
-  — poems on looking back
-  — poems on heartbreak and healing
+ExcelWorld is where I share my poems online: love, betrayal, struggle, hunger, regret and becoming. The poems are written the way life actually feels, not to sound clever.
 
+Follow
 
-## Live Site
+• Books and stories: Selar store
+• TikTok: @miracleorexcel
+• Facebook: @miracleorexcel
 
-[View ExcelWorld](https://miraclerexcel-debug.github.io/Excelworld-/)
+Author
 
-## Author
-
-by Excel.
+By Excel.
