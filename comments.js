@@ -163,5 +163,5 @@ if (!firebaseConfig.apiKey.startsWith("PASTE")) {
     }
 } else {
     console.warn("comments.js: add your Firebase config to turn on likes and comments.");
-                                       }
-            
+                      }
+                                              
