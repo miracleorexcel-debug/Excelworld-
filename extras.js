@@ -61,30 +61,6 @@
         );
     };
 
-    /* Floating menu bar */
-    var pages = [
-        ["best.html", "Best", "Best Poems"],
-        ["more.html", "More", "More Poems"],
-        ["new.html", "New", "New Poems"],
-        ["archive.html", "Archive", "Archive"]
-    ];
-    var here = location.pathname.split("/").pop() || "index.html";
-    var bar = document.createElement("nav");
-    bar.className = "float-nav";
-    bar.setAttribute("aria-label", "Poem pages");
-    pages.forEach(function (p) {
-        var a = document.createElement("a");
-        a.href = p[0];
-        a.textContent = p[1];
-        a.setAttribute("aria-label", p[2]);
-        if (p[0] === here) {
-            a.className = "current";
-            a.setAttribute("aria-current", "page");
-        }
-        bar.appendChild(a);
-    });
-    document.body.appendChild(bar);
-
     /* Back to top button */
     var top = document.createElement("button");
     top.type = "button";
@@ -94,11 +70,17 @@
     document.body.appendChild(top);
 
     var ticking = false;
+    var lastY = window.scrollY;
     function onScroll() {
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(function () {
-            top.classList.toggle("show", window.scrollY > 700);
+            var y = window.scrollY;
+            top.classList.toggle("show", y > 700);
+            /* menu tucks away while you read down, comes back when you scroll up */
+            if (y > lastY + 8 && y > 200) bar.classList.add("hide");
+            else if (y < lastY - 8 || y < 120) bar.classList.remove("hide");
+            lastY = y;
             ticking = false;
         });
     }
@@ -110,3 +92,4 @@
         window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
     });
 })();
+                             
