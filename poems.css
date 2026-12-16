@@ -718,5 +718,112 @@ body {
 .toast.show {
     opacity: 1;
     transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   Floating menu moved to the top, same pill buttons as before
+   ========================================================= */
+.float-nav {
+    top: calc(var(--header-h) + 10px);
+    bottom: auto;
+    left: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    width: max-content;
+    max-width: 96vw;
+    padding: 0.3rem;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.float-nav a {
+    flex: 0 0 auto;
+    padding: 0.5rem 0.75rem;
+    font: 600 0.74rem var(--sans);
+    letter-spacing: 0.2px;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.float-nav a:hover:not(.current) {
+    border-color: var(--accent-color);
+}
+
+.float-nav a.current {
+    color: #fff;
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.float-nav.hide {
+    transform: translate(-50%, -170%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* the floating bar replaces the button row inside the page */
+.has-float .page-nav {
+    display: none;
+}
+
+.has-float main {
+    margin-top: calc(var(--header-h) + 4.5rem);
+}
+
+body {
+    padding-bottom: 1.5rem;
+}
+
+.to-top {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+.toast {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .float-nav {
+        transition: none;
     }
+}
+
+/* =========================================================
+   The four page buttons now float at the top while you scroll
+   ========================================================= */
+body {
+    padding-bottom: 2rem;
+}
+
+.page-nav {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 950;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+    margin: 0 -1.25rem 2rem;
+    padding: 0.6rem 0.75rem;
+    background: rgb(13 15 18 / 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.page-nav a {
+    padding: 0.6rem 0.2rem;
+    text-align: center;
+    white-space: nowrap;
+    font-size: clamp(0.58rem, 2.7vw, 0.85rem);
+    letter-spacing: 0.2px;
+}
+
+.to-top {
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+}
+
+.toast {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+               }
     
